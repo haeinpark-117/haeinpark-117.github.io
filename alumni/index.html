@@ -1051,5 +1051,112 @@ const ph=document.getElementById('phead');if(ph){f();fix();(document.fonts?docum
  new MutationObserver(fill).observe(b,{childList:true,characterData:true,subtree:true});};
  const ph=document.getElementById('phead');if(ph){hook();new MutationObserver(hook).observe(ph,{childList:true,subtree:true});}})();
 </script>
+<!-- panel redesign J -->
+<style>
+body.rd4 #phead:not(:has(#back))>:not(.rd4h){display:none!important}
+.rd4h a{text-decoration:none;color:inherit}
+body.rd4 .ico{width:16px;height:16px;flex:none}
+.rd4h .srch{display:flex;align-items:center;gap:8px}
+.rd4h .srch input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 13.5px 'Noto Sans KR',sans-serif;color:inherit}
+.rd4h .chips{display:flex;gap:6px}
+.rd4h .chips button{cursor:pointer;font:600 12.5px 'Noto Sans KR',sans-serif}
+body.rd4 .lst .num,body.rd4 .lst .pi{display:none!important}
+body.rd4 .hint{display:none}
+.rd-mbar{display:none}
+body.rd4J .app{grid-template-columns:1fr!important}
+@media (min-width:861px){
+ body.rd4J .panel{position:fixed!important;top:16px;right:16px;bottom:16px;width:322px;z-index:30;border:1px solid rgba(255,255,255,.8)!important;border-radius:24px;background:rgba(255,255,255,.80)!important;-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 24px 70px rgba(25,35,140,.20),0 2px 8px rgba(25,35,140,.08)}
+ body.rd4J .mapwrap{margin-right:338px}
+}
+body.rd4J .panel{font-family:'Noto Sans KR',sans-serif}
+body.rd4J .panel .phead{padding:20px 18px 10px!important;border:0!important}
+body.rd4J .rd4h .k{font:600 10.5px Montserrat;letter-spacing:.18em;color:#8b90a8}
+body.rd4J .rd4h .tabs{display:flex;background:rgba(20,30,90,.06);border-radius:999px;padding:4px;margin:14px 0 18px}
+body.rd4J .rd4h .tabs a{flex:1;text-align:center;font:700 10.5px Montserrat;letter-spacing:.02em;padding:8px 4px;border-radius:999px;color:#646a86;white-space:nowrap}
+body.rd4J .rd4h .tabs a.on{background:#fff;color:#111;box-shadow:0 2px 8px rgba(20,30,90,.12)}
+body.rd4J .rd4h .tabs a:not(.on):hover{color:#2335F2}
+body.rd4J .rd4h .nums{display:flex;align-items:flex-end;gap:18px;margin-bottom:18px}
+body.rd4J .rd4h .nums div{display:flex;flex-direction:column;gap:4px}
+body.rd4J .rd4h .nums b{font:800 34px/1 Montserrat;letter-spacing:-.03em;color:#141833}
+body.rd4J .rd4h .nums .tot b{font-size:44px;background:linear-gradient(135deg,#2335F2,#6A5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.rd4J .rd4h .nums span{font:600 12px 'Noto Sans KR';color:#7a7f99}
+body.rd4J .rd4h .srch{background:rgba(20,30,90,.06);border-radius:14px;padding:11px 14px;color:#141833;margin-bottom:10px}
+body.rd4J .rd4h .srch svg{color:#8b90a8}
+body.rd4J .rd4h .chips button{border:0;background:transparent;color:#646a86;padding:8px 14px;border-radius:999px;font-size:14px}
+body.rd4J .rd4h .chips button.on{background:#141833;color:#fff}
+body.rd4J .rd4h .chips button:not(.on):hover{background:rgba(20,30,90,.06)}
+body.rd4J .pbody{padding:6px 14px 96px!important}
+body.rd4J .grp{color:#9a9fb6!important;font-size:10.5px!important;margin:18px 8px 4px!important}
+body.rd4J .lst button{border:0!important;border-radius:14px;padding:11px 10px!important;gap:12px!important;transition:background .15s}
+body.rd4J .lst button:hover{background:rgba(35,53,242,.07)!important}
+body.rd4J .lst .nm{font-size:14px!important;color:#141833;line-height:1.4}
+body.rd4J .lst .nm small{font-size:11.5px!important;color:#8b90a8!important;margin-top:2px}
+body.rd4J .lst .ct{min-width:30px;height:30px;border-radius:10px;background:rgba(35,53,242,.09);color:#2335F2!important;display:grid;place-items:center;font:800 13px Montserrat!important}
+body.rd4J .rd4cta{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:1fr 1fr;padding:6px!important;gap:6px!important;gap:8px;padding:8px;border-radius:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(25,35,140,.14)}
+body.rd4J .rd4cta a{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px 8px;border-radius:12px;font:800 13.5px 'Noto Sans KR';text-decoration:none;white-space:nowrap}body.rd4J .rd4cta a{font-size:13.5px!important;letter-spacing:-.01em;gap:7px!important;padding:13px 6px!important}body.rd4J .rd4cta .j{background:var(--cta,#111)!important;color:var(--ctat,#fff)!important;box-shadow:0 6px 16px rgba(0,0,0,.18)}body.rd4J .rd4cta .j:hover,body.rd4J .rd4cta .c:hover{filter:brightness(1.08)}
+body.rd4J .rd4cta .j{background:#2335F2;color:#fff}body.rd4J .rd4cta .c{background:#FEE500;color:#191919}
+body.rd4J .back{text-decoration:none!important;background:rgba(20,30,90,.06)!important;border-radius:999px!important;padding:7px 12px 7px!important;font-size:10.5px!important;color:#646a86!important}
+body.rd4J #phead h2{font-size:22px!important;color:#141833;margin-top:14px!important}
+body.rd4J #phead p{color:#7a7f99!important;font-size:13px!important}
+body.rd4J .loc{color:#7a7f99!important}body.rd4J .loc::before{background:#2335F2!important}
+body.rd4J .card{border:0!important;border-radius:18px;background:#fff!important;box-shadow:0 6px 20px rgba(25,35,140,.09);padding:16px!important;margin:0 4px 12px!important}
+body.rd4J .av{background:linear-gradient(135deg,#2335F2,#6A5CFF)!important;border:0!important;color:#fff!important;border-radius:14px!important}
+body.rd4J .card.private .av{background:#EEF0FF!important;color:#2335F2!important}
+body.rd4J .cname{font-weight:800!important;font-size:16.5px!important;color:#141833}
+body.rd4J .cnow{border-top:0!important;background:#F5F6FB;border-radius:12px;padding:11px 13px!important;font-size:13px!important}
+body.rd4J .cnow::before{color:#2335F2!important}
+@media (min-width:861px){
+}
+@keyframes rdp{50%{opacity:.3}}
+body.ctaW.rd4J .rd4cta .j,body.ctaW .rd-mbar .j{box-shadow:inset 0 0 0 1.5px #111!important}
+.rd-mbar .j{background:var(--cta,#111)!important;color:var(--ctat,#fff)!important}
+/* ---- mobile ---- */
+@media (max-width:860px){
+ body.rd4 .app{padding-bottom:70px}
+ body.rd4J .rd4cta{display:none}
+ .rd-mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;gap:6px;padding:6px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgba(20,30,90,.22)}
+ .rd-mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 6px;border-radius:999px;font:700 13px 'Noto Sans KR';text-decoration:none}
+ .rd-mbar .j{white-space:nowrap}.rd-mbar .c{white-space:nowrap}.rd-mbar .c{background:#FEE500;color:#191919}
+}
+@media (min-width:861px) and (max-width:1366px){body.rd4J .panel{width:300px}body.rd4J .mapwrap{margin-right:316px}}
+@media (max-width:860px){body.rd4J .panel{border-radius:22px 22px 0 0;border:0!important;box-shadow:0 -10px 40px rgba(25,35,140,.12)}}
+</style>
+<script>
+(function(){
+const JOIN="https://haeinpark-117.github.io/checkin/alumni.html",CHAT="https://open.kakao.com/o/gzE61SYi";
+const V="J";
+const B=document.body;B.classList.add("rd4","rd4"+V);
+const CC={w:["#fff","#111"]};
+const CV="w";
+B.style.setProperty("--cta",CC[CV][0]);B.style.setProperty("--ctat",CC[CV][1]);if(CV==="w")B.classList.add("ctaW");
+const AB=["ny","nj","my","au","mnl","sha","yyc","tyo"];
+const n=ALUMNI.length,ab=ALUMNI.filter(a=>AB.includes(a.key)).length,unk=ALUMNI.filter(a=>a.key==="unknown").length,dom=n-ab-unk;
+const ic={s:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+ p:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ c:'<svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 6l-1 3.7c-.1.4.3.7.6.5l4.3-2.8c.3 0 .6.1.9.1 5 0 9-3.1 9-7s-4-7.5-9-7.5z"/></svg>'};
+const ex=(t)=>`target="_blank" rel="noopener"`;
+const tabsJ=`<a class="on" href="./">MAP</a><a href="paths.html">WHERE WE WENT</a><a href="classof.html">CLASS OF</a>`;
+//`<a class="on" href="./"><em>01</em>MAP</a><a href="paths.html"><em>02</em>WHERE WE WENT</a><a href="classof.html"><em>03</em>CLASS OF</a>`;
+const srch=`<label class="srch">${ic.s}<input type="search" placeholder="직장 · 지역 검색" aria-label="직장 또는 지역 검색"></label>`;
+const chips=`<div class="chips"><button class="on" data-f="all">전체</button><button data-f="se">서울</button><button data-f="kr">국내</button><button data-f="ab">해외</button></div>`;
+const H={
+ J:`<div class="k">RE:CONNECT AELTS · 2026</div><div class="tabs">${tabsJ}</div><div class="nums"><div class="tot"><b>${n}</b><span>참여 동문</span></div><div><b>${dom}</b><span>국내</span></div><div><b>${ab}</b><span>해외</span></div></div>${srch}${chips}`,};
+let F="all",Q="";
+const apply=()=>{const pb=document.getElementById("pbody");if(!pb||document.getElementById("back"))return;
+  let cat="se";[...pb.children].forEach(e=>{if(e.classList.contains("grp")){const t=e.textContent;cat=/seoul/i.test(t)?"se":/abroad/i.test(t)?"ab":"kr";e.dataset.cat=cat;return;}
+    if(e.tagName==="UL"){let any=0;e.querySelectorAll("li").forEach(li=>{const ok=(F==="all"||F===cat||(F==="kr"&&cat==="se"))&&(!Q||li.textContent.toLowerCase().includes(Q));li.style.display=ok?"":"none";if(ok)any=1;});
+      e.style.display=any?"":"none";const g=e.previousElementSibling;if(g&&g.classList.contains("grp"))g.style.display=any?"":"none";}});};
+const sync=()=>{const ph=document.getElementById("phead");if(!ph)return;
+  if(!document.getElementById("back")&&!ph.querySelector(".rd4h")){const d=document.createElement("div");d.className="rd4h";d.innerHTML=H[V];ph.appendChild(d);
+    const inp=d.querySelector("input");inp.value=Q;inp.oninput=()=>{Q=inp.value.trim().toLowerCase();apply();};
+    d.querySelectorAll(".chips button").forEach(b=>{b.classList.toggle("on",b.dataset.f===F);b.onclick=()=>{F=b.dataset.f;d.querySelectorAll(".chips button").forEach(x=>x.classList.toggle("on",x===b));apply();};});}
+  apply();};
+const ph=document.getElementById("phead"),pb=document.getElementById("pbody");
+new MutationObserver(sync).observe(ph,{childList:true});new MutationObserver(apply).observe(pb,{childList:true});
+if(V==="J"){const c=document.createElement("div");c.className="rd4cta";c.innerHTML=`<a class="j" href="${JOIN}" ${ex()}>${ic.p}응통맵 등록</a><a class="c" href="${CHAT}" ${ex()} aria-label="오픈채팅방" title="오픈채팅방">${ic.c}<span>오픈채팅</span></a>`;document.querySelector(".panel").appendChild(c);}
+const mb=document.createElement("div");mb.className="rd-mbar";mb.innerHTML=`<a class="j" href="${JOIN}" ${ex()}>${ic.p}응통맵 등록</a><a class="c" href="${CHAT}" ${ex()}>${ic.c}오픈채팅</a>`;B.appendChild(mb);
+sync();[100,600].forEach(t=>setTimeout(()=>{sync();dispatchEvent(new Event("resize"))},t));
+})();
+</script>
 </body>
 </html>
