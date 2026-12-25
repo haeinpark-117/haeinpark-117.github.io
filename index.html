@@ -568,6 +568,51 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
 .film{border:2px solid var(--ink);border-radius:18px;padding:14px 14px 16px;box-shadow:6px 6px 0 var(--hair)}
 .film .vid,.film img{border-radius:12px}
 @media (max-width:720px){.nav{gap:14px}.nav a{font-size:11px;padding:6px 0 4px;letter-spacing:.1em}.strands{grid-template-columns:1fr}.strand{padding:18px;gap:10px}.tl{padding:16px 14px 12px}.trow{padding:12px 14px}.pubtools{padding:12px;box-shadow:4px 4px 0 var(--green)}.film{padding:12px}}
+
+/* ---- v10: research index layout ---- */
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:end;padding:0 0 22px;border-bottom:3px solid var(--ink);margin-bottom:34px}
+.rhead h1{margin:8px 0 0;font-family:var(--grot);font-weight:900;font-size:clamp(36px,4vw,48px);letter-spacing:-.035em;line-height:1}
+.rhead .lede{margin:0;font-size:17px;line-height:1.55;color:#333;max-width:none}
+.rgrid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:start}
+.rnav{position:sticky;top:calc(var(--bar-h) + 18px);display:flex;flex-direction:column}
+.rnav-h{display:block;padding:0 0 8px;border-bottom:2px solid var(--ink)}
+.rn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;width:100%;padding:14px 10px 14px 12px;margin-left:-12px;border-bottom:1px solid var(--hair);transition:box-shadow .2s ease,background .15s ease}
+.rn:hover,.rn:focus-visible{background:var(--tint)}
+.rn.on{box-shadow:inset 4px 0 0 var(--green)}
+.rn-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rn-n{font-family:var(--grot);font-weight:900;font-size:14px;color:var(--blue);margin-right:9px}
+.rn-l{font-family:var(--grot);font-weight:600;font-size:15px;color:var(--ink)}
+.rn.on .rn-l{font-weight:900}
+.rn-c{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.spark i{display:block;width:9px;height:4px;border-radius:2px;background:#E8E8E8;border:1px solid transparent;box-sizing:border-box}
+.spark i.b{border-color:var(--ink);background:var(--ink)}
+.rn[data-k="proficiency"] .spark i.b{background:var(--blue);border-color:var(--blue)}
+.rn[data-k="instrument"] .spark i.b{background:var(--green)}
+.rn[data-k="beliefs"] .spark i.b{background:var(--paper)}
+.rn[data-k="adjacent"] .spark i.b{background:#BDBDBD}
+.spark i.o{background:var(--paper);border:1px dashed var(--ink)}
+.rnav-f{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:12px}
+.rgrid .strands{display:block;border-top:0}
+.rgrid .strand,.rgrid .strand[data-k]{display:flex;flex-direction:column;gap:10px;padding:26px 0 30px;border:0;border-top:2px solid var(--ink);border-radius:0;box-shadow:none;background:transparent;scroll-margin-top:calc(var(--bar-h) + 14px)}
+.rgrid .strand:hover{transform:none}
+.rgrid .s-num{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.14em;color:var(--ink)}
+.rgrid .s-num::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);background:var(--ink);box-sizing:border-box}
+.rgrid .strand[data-k="proficiency"] .s-num::before{background:var(--blue);border-color:var(--blue)}
+.rgrid .strand[data-k="instrument"] .s-num::before{background:var(--green)}
+.rgrid .strand[data-k="beliefs"] .s-num::before{background:var(--paper)}
+.rgrid .strand[data-k="adjacent"] .s-num::before{background:#BDBDBD}
+.rgrid .strand .tag{display:none}
+.rgrid .strand h2{font-size:28px;letter-spacing:-.03em;line-height:1.1;margin:0 0 6px}
+.rgrid .strand p{font-size:17px;max-width:640px}
+.rgrid .s-right{margin-top:6px;padding-top:0}
+.rgrid .papers-h{display:none}
+.rgrid .papers{border-top:0}
+.rgrid .paper{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:baseline;padding:10px 0}
+.rgrid .paper .pt{font-size:16px}
+.rgrid .paper .pm{margin:0;text-align:right}
+.rgrid .paper::after{display:none}
+@media (max-width:720px){.rhead{grid-template-columns:1fr;gap:12px;margin-bottom:26px}.rgrid{grid-template-columns:1fr;gap:28px}.rnav{position:static}.rn{margin-left:0;padding-left:8px}.spark i{width:7px}.rgrid .paper{grid-template-columns:1fr;gap:4px}.rgrid .paper .pm{text-align:left}.rgrid .strand h2{font-size:24px}}
 </style>
 </head>
 <body>
@@ -762,100 +807,28 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
   <!-- ================= RESEARCH ================= -->
   <section class="view" id="research">
     <div class="wrap page">
-      <div class="page-head">
-        <p class="label">02 / Research</p>
-        <h1>Four <em>strands</em></h1>
-        <p class="lede">What second language proficiency is and how it is measured, whether the elicited imitation task holds up as an instrument, how bilingualism reshapes cognition, and what speakers believe about language.</p>
+      <div class="rhead">
+        <div>
+          <p class="label">02 / Research</p>
+          <h1>Research</h1>
+        </div>
+        <p class="lede">An index of the work, by strand. The left column shows how each strand has grown year by year; the right column says what each is about and lists the papers to start with.</p>
       </div>
 
-      <div class="tl" id="tl">
-        <div class="tl-h">
-          <span class="label">Trajectory, 2014&ndash;2026 &middot; click a lane or a dot</span>
-          <div class="tl-legend">
-            <s><i class="m1"></i>01</s><s><i class="m2"></i>02</s><s><i class="m3"></i>03</s><s><i class="m4"></i>04</s><s><i class="m0"></i>05</s><s><i class="open"></i>In progress</s>
-          </div>
-        </div>
-
-          <div class="lane m1" data-k="proficiency">
-            <div class="lane-k"><span class="lane-n">01</span><span class="lane-t">L2 proficiency</span></div>
-            <div class="track">
-              <span class="span" style="left:65.17%;width:23.50%"></span>
-              <button type="button" class="dot" style="left:calc(65.17% + 0.0px)" data-p="Proficiency reporting practices in SLA|Language Learning" aria-label="Proficiency reporting practices in SLA, Language Learning"><em>Proficiency reporting practices in SLA<b>Language Learning</b></em></button>
-              <button type="button" class="dot" style="left:calc(80.83% + -5.5px)" data-p="Korean bilingual Vocabulary Size Test|English Teaching" aria-label="Korean bilingual Vocabulary Size Test, English Teaching"><em>Korean bilingual Vocabulary Size Test<b>English Teaching</b></em></button>
-              <button type="button" class="dot" style="left:calc(80.83% + 5.5px)" data-p="Word difficulty in Korean EFL learners|Korean Applied Linguistics" aria-label="Word difficulty in Korean EFL learners, Korean Applied Linguistics"><em>Word difficulty in Korean EFL learners<b>Korean Applied Linguistics</b></em></button>
-              <button type="button" class="dot" style="left:calc(88.67% + -5.5px)" data-p="Proficiency assessment practices in SLA|SSLA" aria-label="Proficiency assessment practices in SLA, SSLA"><em>Proficiency assessment practices in SLA<b>SSLA</b></em></button>
-              <button type="button" class="dot" style="left:calc(88.67% + 5.5px)" data-p="L2 proficiency and Miranda rights|Int. J. Speech, Lang. & Law" aria-label="L2 proficiency and Miranda rights, Int. J. Speech, Lang. & Law"><em>L2 proficiency and Miranda rights<b>Int. J. Speech, Lang. & Law</b></em></button>
-            </div>
-          </div>
-          <div class="lane m2" data-k="instrument">
-            <div class="lane-k"><span class="lane-n">02</span><span class="lane-t">Elicited imitation</span></div>
-            <div class="track">
-              <span class="span" style="left:41.67%;width:54.83%"></span>
-              <button type="button" class="dot" style="left:calc(41.67% + 0.0px)" data-p="Revisiting the Spanish EIT|SSLA" aria-label="Revisiting the Spanish EIT, SSLA"><em>Revisiting the Spanish EIT<b>SSLA</b></em></button>
-              <button type="button" class="dot" style="left:calc(49.50% + 0.0px)" data-p="Working memory and EIT performance|Modern Language Journal" aria-label="Working memory and EIT performance, Modern Language Journal"><em>Working memory and EIT performance<b>Modern Language Journal</b></em></button>
-              <button type="button" class="dot" style="left:calc(65.17% + 0.0px)" data-p="EIT as a measure of heritage proficiency|SSLA" aria-label="EIT as a measure of heritage proficiency, SSLA"><em>EIT as a measure of heritage proficiency<b>SSLA</b></em></button>
-              <button type="button" class="dot" style="left:calc(73.00% + -5.5px)" data-p="Raters and scoring procedures in EIT|RMAL" aria-label="Raters and scoring procedures in EIT, RMAL"><em>Raters and scoring procedures in EIT<b>RMAL</b></em></button>
-              <button type="button" class="dot" style="left:calc(73.00% + 5.5px)" data-p="EIT and listening in forensic contexts|RMAL" aria-label="EIT and listening in forensic contexts, RMAL"><em>EIT and listening in forensic contexts<b>RMAL</b></em></button>
-              <button type="button" class="dot" style="left:calc(80.83% + 0.0px)" data-p="EIT in SLA research (special issue)|RMAL" aria-label="EIT in SLA research (special issue), RMAL"><em>EIT in SLA research (special issue)<b>RMAL</b></em></button>
-              <button type="button" class="dot" style="left:calc(96.50% + -5.5px)" data-p="Parallel form equivalence for the EIT|SSLA" aria-label="Parallel form equivalence for the EIT, SSLA"><em>Parallel form equivalence for the EIT<b>SSLA</b></em></button>
-              <button type="button" class="dot open" style="left:calc(96.50% + 5.5px)" data-p="Automated EIT scoring: word error rate|under review" aria-label="Automated EIT scoring: word error rate, under review"><em>Automated EIT scoring: word error rate<b>under review</b></em></button>
-            </div>
-          </div>
-          <div class="lane m3" data-k="cognition">
-            <div class="lane-k"><span class="lane-n">03</span><span class="lane-t">Bilingual construal</span></div>
-            <div class="track">
-              <span class="span" style="left:2.50%;width:94.00%"></span>
-              <button type="button" class="dot" style="left:calc(2.50% + 0.0px)" data-p="Cognitive shift in the bilingual mind|Bilingualism: Lang. & Cognition" aria-label="Cognitive shift in the bilingual mind, Bilingualism: Lang. & Cognition"><em>Cognitive shift in the bilingual mind<b>Bilingualism: Lang. & Cognition</b></em></button>
-              <button type="button" class="dot" style="left:calc(26.00% + 0.0px)" data-p="Cultural differences in event construal|Korean J. Applied Linguistics" aria-label="Cultural differences in event construal, Korean J. Applied Linguistics"><em>Cultural differences in event construal<b>Korean J. Applied Linguistics</b></em></button>
-              <button type="button" class="dot" style="left:calc(49.50% + -5.5px)" data-p="How bilinguals speak and think about motion|Bilingualism: Lang. & Cognition" aria-label="How bilinguals speak and think about motion, Bilingualism: Lang. & Cognition"><em>How bilinguals speak and think about motion<b>Bilingualism: Lang. & Cognition</b></em></button>
-              <button type="button" class="dot" style="left:calc(49.50% + 5.5px)" data-p="Encoding of complex motion events|Linguistic Research" aria-label="Encoding of complex motion events, Linguistic Research"><em>Encoding of complex motion events<b>Linguistic Research</b></em></button>
-              <button type="button" class="dot" style="left:calc(65.17% + -5.5px)" data-p="Agentivity in caused motion events|Frontiers in Psychology" aria-label="Agentivity in caused motion events, Frontiers in Psychology"><em>Agentivity in caused motion events<b>Frontiers in Psychology</b></em></button>
-              <button type="button" class="dot" style="left:calc(65.17% + 5.5px)" data-p="Motion event construal and context|Lingua" aria-label="Motion event construal and context, Lingua"><em>Motion event construal and context<b>Lingua</b></em></button>
-            </div>
-          </div>
-          <div class="lane m4" data-k="beliefs">
-            <div class="lane-k"><span class="lane-n">04</span><span class="lane-t">Beliefs about language</span></div>
-            <div class="track">
-              <span class="span" style="left:88.67%;width:7.83%"></span>
-              <button type="button" class="dot" style="left:calc(88.67% + 0.0px)" data-p="Perceived benefits of bilingualism|Modern English Education" aria-label="Perceived benefits of bilingualism, Modern English Education"><em>Perceived benefits of bilingualism<b>Modern English Education</b></em></button>
-              <button type="button" class="dot open" style="left:calc(96.50% + -11.0px)" data-p="Reconfiguring native speakerism?|under review" aria-label="Reconfiguring native speakerism?, under review"><em>Reconfiguring native speakerism?<b>under review</b></em></button>
-              <button type="button" class="dot" style="left:calc(96.50% + 0.0px)" data-p="The monolingual view of bilingualism scale|English Teaching" aria-label="The monolingual view of bilingualism scale, English Teaching"><em>The monolingual view of bilingualism scale<b>English Teaching</b></em></button>
-              <button type="button" class="dot open" style="left:calc(96.50% + 11.0px)" data-p="Costs of AI use among Korean EFL learners|under review" aria-label="Costs of AI use among Korean EFL learners, under review"><em>Costs of AI use among Korean EFL learners<b>under review</b></em></button>
-            </div>
-          </div>
-          <div class="lane m0" data-k="adjacent">
-            <div class="lane-k"><span class="lane-n">05</span><span class="lane-t">Other work</span></div>
-            <div class="track">
-              <span class="span" style="left:10.33%;width:86.17%"></span>
-              <button type="button" class="dot" style="left:calc(10.33% + 0.0px)" data-p="Cross-linguistic influence in ab initio L3|Bilingualism: Lang. & Cognition" aria-label="Cross-linguistic influence in ab initio L3, Bilingualism: Lang. & Cognition"><em>Cross-linguistic influence in ab initio L3<b>Bilingualism: Lang. & Cognition</b></em></button>
-              <button type="button" class="dot" style="left:calc(18.17% + -5.5px)" data-p="The usage-based study of language learning|Georgetown UP (ed.)" aria-label="The usage-based study of language learning, Georgetown UP (ed.)"><em>The usage-based study of language learning<b>Georgetown UP (ed.)</b></em></button>
-              <button type="button" class="dot" style="left:calc(18.17% + 5.5px)" data-p="Error, feedback, and repair|Routledge handbook (ch.)" aria-label="Error, feedback, and repair, Routledge handbook (ch.)"><em>Error, feedback, and repair<b>Routledge handbook (ch.)</b></em></button>
-              <button type="button" class="dot" style="left:calc(33.83% + 0.0px)" data-p="Usage-inspired L2 instruction|John Benjamins (ed.)" aria-label="Usage-inspired L2 instruction, John Benjamins (ed.)"><em>Usage-inspired L2 instruction<b>John Benjamins (ed.)</b></em></button>
-              <button type="button" class="dot" style="left:calc(65.17% + 0.0px)" data-p="Interactional metadiscourse, 1980–2021|English Teaching" aria-label="Interactional metadiscourse, 1980–2021, English Teaching"><em>Interactional metadiscourse, 1980–2021<b>English Teaching</b></em></button>
-              <button type="button" class="dot" style="left:calc(73.00% + 0.0px)" data-p="Interactive metadiscourse over time|English Teaching" aria-label="Interactive metadiscourse over time, English Teaching"><em>Interactive metadiscourse over time<b>English Teaching</b></em></button>
-              <button type="button" class="dot" style="left:calc(96.50% + -5.5px)" data-p="Study abroad, work abroad, or stay home|Modern Language Journal" aria-label="Study abroad, work abroad, or stay home, Modern Language Journal"><em>Study abroad, work abroad, or stay home<b>Modern Language Journal</b></em></button>
-              <button type="button" class="dot open" style="left:calc(96.50% + 5.5px)" data-p="Individual differences in L2 structural priming|under review" aria-label="Individual differences in L2 structural priming, under review"><em>Individual differences in L2 structural priming<b>under review</b></em></button>
-            </div>
-          </div>
-
-        <div class="axis-row">
-          <div></div>
-          <div class="axis">
-            <span class="tick" style="left:2.50%">2014</span>
-            <span class="tick" style="left:18.17%">2016</span>
-            <span class="tick" style="left:33.83%">2018</span>
-            <span class="tick" style="left:49.50%">2020</span>
-            <span class="tick" style="left:65.17%">2022</span>
-            <span class="tick" style="left:80.83%">2024</span>
-            <span class="tick" style="left:96.50%">2026</span>
-          </div>
-        </div>
-        <div class="picked" id="picked"><span class="hint">Click a lane to isolate a strand, or a dot to see the paper</span></div>
-      </div>
+      <div class="rgrid">
+      <nav class="rnav" id="rnav" aria-label="Research strands">
+        <span class="label rnav-h">Strands &middot; 2014&ndash;2026</span>
+        <button type="button" class="rn" data-k="proficiency" data-t="s-proficiency"><span class="rn-t"><span><span class="rn-n">01</span><span class="rn-l">L2 proficiency</span></span><span class="rn-c">5 papers</span></span><span class="spark" aria-hidden="true"><i title="2014: 0"></i><i title="2015: 0"></i><i title="2016: 0"></i><i title="2017: 0"></i><i title="2018: 0"></i><i title="2019: 0"></i><i title="2020: 0"></i><i title="2021: 0"></i><i class="b" style="height:13px" title="2022: 1"></i><i title="2023: 0"></i><i class="b" style="height:22px" title="2024: 2"></i><i class="b" style="height:22px" title="2025: 2"></i><i title="2026: 0"></i></span></button>
+        <button type="button" class="rn" data-k="instrument" data-t="s-instrument"><span class="rn-t"><span><span class="rn-n">02</span><span class="rn-l">Elicited imitation</span></span><span class="rn-c">7 papers</span></span><span class="spark" aria-hidden="true"><i title="2014: 0"></i><i title="2015: 0"></i><i title="2016: 0"></i><i title="2017: 0"></i><i title="2018: 0"></i><i class="b" style="height:13px" title="2019: 1"></i><i class="b" style="height:13px" title="2020: 1"></i><i title="2021: 0"></i><i class="b" style="height:13px" title="2022: 1"></i><i class="b" style="height:22px" title="2023: 2"></i><i class="b" style="height:13px" title="2024: 1"></i><i title="2025: 0"></i><i class="b" style="height:13px" title="2026: 1"></i><i class="o" style="height:13px" title="2026: 1 under review"></i></span></button>
+        <button type="button" class="rn" data-k="cognition" data-t="s-cognition"><span class="rn-t"><span><span class="rn-n">03</span><span class="rn-l">Bilingual construal</span></span><span class="rn-c">6 papers</span></span><span class="spark" aria-hidden="true"><i class="b" style="height:13px" title="2014: 1"></i><i title="2015: 0"></i><i title="2016: 0"></i><i class="b" style="height:13px" title="2017: 1"></i><i title="2018: 0"></i><i title="2019: 0"></i><i class="b" style="height:22px" title="2020: 2"></i><i title="2021: 0"></i><i class="b" style="height:22px" title="2022: 2"></i><i title="2023: 0"></i><i title="2024: 0"></i><i title="2025: 0"></i><i title="2026: 0"></i></span></button>
+        <button type="button" class="rn" data-k="beliefs" data-t="s-beliefs"><span class="rn-t"><span><span class="rn-n">04</span><span class="rn-l">Beliefs about language</span></span><span class="rn-c">2 papers</span></span><span class="spark" aria-hidden="true"><i title="2014: 0"></i><i title="2015: 0"></i><i title="2016: 0"></i><i title="2017: 0"></i><i title="2018: 0"></i><i title="2019: 0"></i><i title="2020: 0"></i><i title="2021: 0"></i><i title="2022: 0"></i><i title="2023: 0"></i><i title="2024: 0"></i><i class="b" style="height:13px" title="2025: 1"></i><i class="b" style="height:13px" title="2026: 1"></i><i class="o" style="height:22px" title="2026: 2 under review"></i></span></button>
+        <button type="button" class="rn" data-k="adjacent" data-t="s-adjacent"><span class="rn-t"><span><span class="rn-n">05</span><span class="rn-l">Other work</span></span><span class="rn-c">7 papers</span></span><span class="spark" aria-hidden="true"><i title="2014: 0"></i><i class="b" style="height:13px" title="2015: 1"></i><i class="b" style="height:22px" title="2016: 2"></i><i title="2017: 0"></i><i class="b" style="height:13px" title="2018: 1"></i><i title="2019: 0"></i><i title="2020: 0"></i><i title="2021: 0"></i><i class="b" style="height:13px" title="2022: 1"></i><i class="b" style="height:13px" title="2023: 1"></i><i title="2024: 0"></i><i title="2025: 0"></i><i class="b" style="height:13px" title="2026: 1"></i><i class="o" style="height:13px" title="2026: 1 under review"></i></span></button>
+        <span class="rnav-f">Bars: publications per year &middot; dashed: under review</span>
+      </nav>
 
       <div class="strands">
 
-        <article class="strand" data-k="proficiency">
+        <article class="strand" id="s-proficiency" data-k="proficiency">
           <div class="s-num">01</div>
           <div>
             <span class="tag t1">Proficiency</span>
@@ -878,7 +851,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
           </div>
         </article>
 
-        <article class="strand" data-k="instrument">
+        <article class="strand" id="s-instrument" data-k="instrument">
           <div class="s-num">02</div>
           <div>
             <span class="tag t2">Instrument</span>
@@ -901,7 +874,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
           </div>
         </article>
 
-        <article class="strand" data-k="cognition">
+        <article class="strand" id="s-cognition" data-k="cognition">
           <div class="s-num">03</div>
           <div>
             <span class="tag t3">Cognition</span>
@@ -924,7 +897,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
           </div>
         </article>
 
-        <article class="strand" data-k="beliefs">
+        <article class="strand" id="s-beliefs" data-k="beliefs">
           <div class="s-num">04</div>
           <div>
             <span class="tag t4">Beliefs</span>
@@ -944,6 +917,27 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
           </div>
         </article>
 
+        <article class="strand" id="s-adjacent" data-k="adjacent">
+          <div class="s-num">05</div>
+          <div>
+            <span class="tag t4">Other</span>
+            <h2>Other work</h2>
+            <p>Cross-linguistic influence in third language acquisition, usage-based approaches to instruction, metadiscourse in applied linguistics journals, and the choice between studying abroad, working abroad, and staying home.</p>
+          </div>
+          <div class="s-right">
+            <span class="papers-h">Selected work</span>
+            <ul class="papers">
+              <li><a class="paper" href="https://doi.org/10.1111/modl.70093" target="_blank" rel="noopener noreferrer">
+                <span class="pt">Choosing to study abroad, work abroad, or stay home: Do socioeconomic status, international posture, and language proficiency make a difference?</span>
+                <span class="pm">Modern Language Journal &middot; 2026</span></a></li>
+              <li><a class="paper" href="https://doi.org/10.1017/S1366728914000285" target="_blank" rel="noopener noreferrer">
+                <span class="pt">A functional approach to cross-linguistic influence in ab initio L3 acquisition</span>
+                <span class="pm">Bilingualism: Lang. &amp; Cognition &middot; 2015</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
       </div>
     </div>
   </section>
@@ -1487,6 +1481,25 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
     });
     apply();
   }
+})();
+
+/* Research index: strand nav scrolls to a section; scroll position updates the nav */
+(function () {
+  var nav = document.getElementById('rnav');
+  if (!nav || !('IntersectionObserver' in window)) return;
+  var btns = Array.prototype.slice.call(nav.querySelectorAll('.rn'));
+  function setOn(id) { btns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-t') === id); }); }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('.rn'); if (!b) return;
+    var t = document.getElementById(b.getAttribute('data-t'));
+    if (t) { setOn(b.getAttribute('data-t')); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  var secs = btns.map(function (b) { return document.getElementById(b.getAttribute('data-t')); }).filter(Boolean);
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) setOn(en.target.id); });
+  }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+  secs.forEach(function (x) { io.observe(x); });
+  if (secs[0]) setOn(secs[0].id);
 })();
 
 /* Thumbnail fallback: YouTube serves a 120px placeholder when maxresdefault is missing */
