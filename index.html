@@ -536,6 +536,39 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
   .nav{gap:2px}
   .nav a{font-size:12px;padding:6px 10px}
 }
+
+/* ---- v5: masthead (poster style), card sections ---- */
+.masthead{border-bottom:3px solid var(--ink)}
+.nameplate{text-transform:uppercase;letter-spacing:.02em;font-size:17px}
+.nameplate em{font-style:italic;font-weight:500}
+.nav{gap:26px}
+.nav a{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;padding:8px 0 5px;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--ink)}
+.nav a:hover,.nav a:focus-visible{border-color:transparent;border-bottom-color:var(--ink);background:transparent}
+.nav a[aria-current="page"]{background:transparent;color:var(--ink);border-color:transparent;border-bottom-color:var(--green);box-shadow:none}
+@media (min-width:721px){.portrait{margin-top:-64px;min-height:0}.portrait img{object-position:center bottom}}
+.tl{border:2px solid var(--ink);border-radius:18px;padding:22px 22px 18px}
+.strands{border-top:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.strand{display:flex;flex-direction:column;gap:12px;padding:22px 22px 20px;border:2px solid var(--ink);border-radius:18px;background:var(--paper);box-shadow:6px 6px 0 var(--blue);transition:transform .18s ease,opacity .25s ease}
+.strand[data-k="instrument"]{box-shadow:6px 6px 0 var(--green)}
+.strand[data-k="cognition"]{box-shadow:6px 6px 0 var(--ink)}
+.strand[data-k="beliefs"]{box-shadow:6px 6px 0 var(--hair)}
+.strand:hover{transform:translate(-2px,-2px)}
+.s-num{font-family:var(--mono);font-weight:600;font-size:12px;letter-spacing:.14em;line-height:1;color:var(--blue)}
+.strand h2{font-size:21px;margin:0 0 8px}
+.strand p{font-size:16.5px;line-height:1.55}
+.s-right{margin-top:auto;padding-top:8px}
+.paper .pt{font-size:15px}
+.pubtools{border:2px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:6px 6px 0 var(--green);margin-bottom:28px}
+.pub-group{border:2px solid var(--ink);border-radius:18px;padding:4px 18px 2px;margin-top:22px}
+.pub-group>.label{padding:12px 0 11px;border-bottom:2px solid var(--ink);margin-bottom:0}
+.pub-group .ref:last-child{border-bottom:0}
+.tlist{border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.trow{padding:13px 18px}
+.trow:last-child{border-bottom:0}
+.trow:hover{background:var(--tint)}
+.film{border:2px solid var(--ink);border-radius:18px;padding:14px 14px 16px;box-shadow:6px 6px 0 var(--hair)}
+.film .vid,.film img{border-radius:12px}
+@media (max-width:720px){.nav{gap:14px}.nav a{font-size:11px;padding:6px 0 4px;letter-spacing:.1em}.strands{grid-template-columns:1fr}.strand{padding:18px;gap:10px}.tl{padding:16px 14px 12px}.trow{padding:12px 14px}.pub-group{padding:2px 14px}.pubtools{padding:12px;box-shadow:4px 4px 0 var(--green)}.film{padding:12px}}
 </style>
 </head>
 <body>
@@ -1162,7 +1195,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
         <div class="direct" style="margin-top:34px">
           <a class="direct-row" href="https://www.youtube.com/@appliedlinguist.khu.2022" target="_blank" rel="noopener noreferrer">
             <span class="d-label">Applied Linguistics Out Loud</span>
-            <span class="d-val">YouTube &middot; 12 videos</span>
+            <span class="d-val">YouTube &middot; 22 videos</span>
             <span class="d-arrow" aria-hidden="true">&rarr;</span>
           </a>
         </div>
