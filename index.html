@@ -669,10 +669,10 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
           <span class="d-val">PDF &middot; updated 2026.12</span>
           <span class="d-arrow" aria-hidden="true">&darr;</span>
         </a>
-        <a class="direct-row" href="mailto:haeinpark@khu.ac.kr">
+        <a class="direct-row mailcopy" href="mailto:haeinpark@khu.ac.kr" data-mail="haeinpark@khu.ac.kr" title="Click to copy the address">
           <span class="d-label">Email</span>
-          <span class="d-val">haeinpark@khu.ac.kr</span>
-          <span class="d-arrow" aria-hidden="true">&rarr;</span>
+          <span class="d-val">haeinpark@khu.ac.kr &middot; click to copy</span>
+          <span class="d-arrow" aria-hidden="true">&#x2398;</span>
         </a>
       </div>
 
@@ -1416,6 +1416,19 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
       var o = b.textContent;
       b.classList.add('done'); b.textContent = 'Copied'; say('Copied to clipboard');
       setTimeout(function () { b.classList.remove('done'); b.textContent = o; }, 1300);
+    });
+  });
+
+  /* Home: the email row copies the address instead of opening a mail client */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.mailcopy') : null;
+    if (!a) return;
+    e.preventDefault();
+    var addr = a.getAttribute('data-mail'), v = a.querySelector('.d-val'), o = v ? v.innerHTML : '';
+    copyText(addr).then(function () {
+      if (v) { v.textContent = 'Copied \u2014 paste it into your mail app'; }
+      say(addr + ' copied to clipboard');
+      setTimeout(function () { if (v) v.innerHTML = o; }, 2200);
     });
   });
 
