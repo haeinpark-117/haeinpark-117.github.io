@@ -1489,6 +1489,20 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
     apply();
   }
 })();
+
+/* Thumbnail fallback: YouTube serves a 120px placeholder when maxresdefault is missing */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.vid img'), function (im) {
+    function fix() {
+      if (im.complete && im.naturalWidth > 0 && im.naturalWidth <= 120 && !im.dataset.fb) {
+        im.dataset.fb = '1';
+        im.src = im.src.replace('maxresdefault', 'hqdefault');
+      }
+    }
+    im.addEventListener('load', fix);
+    fix();
+  });
+})();
 </script>
 
 </body>
