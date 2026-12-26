@@ -445,6 +445,10 @@ a{color:inherit}
 .big{margin:0 0 30px;font-family:var(--grot);font-weight:900;font-size:clamp(22px,4vw,42px);letter-spacing:-.03em;line-height:1.15;overflow-wrap:anywhere}
 .big a{text-decoration:none;color:var(--ink);background:linear-gradient(transparent 70%,var(--green) 70%)}
 .big .copy{vertical-align:middle;margin-left:12px}
+.big-actions{display:inline-flex;gap:8px;vertical-align:middle;margin-left:12px}
+.big-actions .copy{margin:0}
+.big a.copy{background:none;text-decoration:none;color:var(--ink);line-height:1.2;display:inline-block}
+.big a.copy:hover{color:var(--ink)}
 .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:36px}
 .contact-grid dt{margin-bottom:8px}
 .contact-grid dd{margin:0;font-family:var(--mono);font-size:16px;line-height:1.85}
@@ -526,7 +530,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
 
   .contact-grid{gap:26px}
   .contact-grid .cid{display:block;margin-left:0;margin-top:3px}
-  .big .copy{display:inline-block;margin:10px 0 0}
+  .big-actions{display:flex;margin:12px 0 0;flex-wrap:wrap}
 
   footer .wrap{flex-direction:column;gap:6px}
 }
@@ -1274,7 +1278,7 @@ footer p{margin:0;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;
         <p class="lede">Email is the most reliable way to reach me.</p>
       </div>
 
-      <p class="big"><a href="mailto:haeinpark@khu.ac.kr">haeinpark@khu.ac.kr</a><button type="button" class="copy" data-copy="haeinpark@khu.ac.kr">Copy</button></p>
+      <p class="big"><a class="mailcopy" href="mailto:haeinpark@khu.ac.kr" data-mail="haeinpark@khu.ac.kr" title="Click to copy the address">haeinpark@khu.ac.kr</a><span class="big-actions"><button type="button" class="copy" data-copy="haeinpark@khu.ac.kr">Copy address</button><a class="copy gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=haeinpark@khu.ac.kr" target="_blank" rel="noopener noreferrer">Open in Gmail &#8599;</a></span></p>
 
       <dl class="contact-grid">
         <div>
